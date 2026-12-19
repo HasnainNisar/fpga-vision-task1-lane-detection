@@ -1,0 +1,20 @@
+Preparation (use a short folder without spaces, for example C:\fpga_sim):
+  1. Copy the 7 .vhd files and lane_g_root.mif from the FPGA-Design folder of the original repository.
+  2. Copy Street_A_stimuli.txt  to C:\fpga_sim\street_0_stimuli.txt
+     Copy Street_A_expected.txt to C:\fpga_sim\street_0_expected.txt
+     (the testbench expects these file names)
+
+ModelSim transcript:
+  cd C:/fpga_sim
+  vlib work
+  vcom lane_g_root_IP.vhd lane_linemem.vhd lane_g_matrix.vhd lane_sobel.vhd
+  vcom lane_sync.vhd lane.vhd sim_lane.vhd
+  vsim work.sim_lane
+  run -all
+
+Expected end of the log:
+  ** Failure: Simulation completed, EVERYTHING OK
+  (ModelSim shows "Failure" because the testbench stops the simulation on purpose.)
+
+Convert the hardware output to an image (command prompt in C-Files):
+  sim2bmp C:\fpga_sim\street_0_response
